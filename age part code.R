@@ -49,13 +49,18 @@ cp_male = rbind(cp_male_imm,cp_male_10,cp_male_20,cp_male_30)
 cp_male$age_group = as.factor(cp_male$age_group)
 cp_male_court = subset(cp_male, intro_mean >0 & intro_mean < 150)
 summary(cp_male_court)
+
+# female aggression ----
 cp_male_fagg = subset(cp_male, f_agg_count >0)
 summary(cp_male_fagg)
 cp_male_fagg$age_group = factor(cp_male_fagg$age_group, levels = c("imm","10","20","30"))
 ggplot(data = cp_male_fagg, aes(x = age_group, y = f_agg_dur))+
   geom_boxplot()+theme_classic()
+cp_male_fagg$mat = ifelse(cp_male_fagg$f_age > 0, "mat", "imm")
+wilcox.test(f_agg_dur ~ mat, data = cp_male_fagg)
 graph2ppt(file = "cp female aggression.pptx",width = 10,height = 6)
 
+# male courtship ----
 cp_male_court$age_group = factor(cp_male_court$age_group, levels = c("imm","10","20","30"))
 ggplot(data = cp_male_court, aes(x = age_group, y = intro_mean))+
   geom_boxplot()+theme_classic()
